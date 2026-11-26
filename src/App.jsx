@@ -33,7 +33,24 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [copiedPix, setCopiedPix] = useState(false);
 
+  const whatsappNumber = "5581992789374";
   const pixKey = "amorazulprojetosocial@gmail.com";
+  const pixResponsavel = "Renaatha Ricelly de Oliveira cavalcanti";
+  const pixBanco = "Nubank";
+
+  const whatsappVoluntarioUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Olá, Projeto Amor Azul! Gostaria de saber como posso ajudar como voluntário(a)."
+  )}`;
+
+  const whatsappDoacaoUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Olá, Projeto Amor Azul! Gostaria de combinar uma doação de itens para o projeto."
+  )}`;
+
+  const whatsappComprovanteUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Olá, Projeto Amor Azul! Segue o comprovante da minha contribuição PIX."
+  )}`;
+
+  const dadosContaFormatados = `Responsável: ${pixResponsavel} • Banco: ${pixBanco}`;
 
   const handleCopyPix = () => {
     navigator.clipboard.writeText(pixKey);
@@ -42,7 +59,7 @@ export default function App() {
   };
 
   useEffect(() => {
-    const queryCampanhas = `*[_type == "campanha"] {
+    const queryCampanhas = `*[_type == "campanha"] | order(_createdAt desc) {
       _id,
       titulo,
       descricaoBreve,
@@ -54,7 +71,7 @@ export default function App() {
       }
     }`;
 
-    const queryDepoimentos = `*[_type == "depoimento"] {
+    const queryDepoimentos = `*[_type == "depoimento"] | order(_createdAt desc) {
       _id,
       nome,
       imagem,
@@ -106,13 +123,20 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [currentImageIndex, galleryImages]);
 
+  const edicoesOrdenadas = modalData?.edicoes
+    ? [...modalData.edicoes].sort((a, b) => Number(b.ano || 0) - Number(a.ano || 0))
+    : [];
+
   return (
     <div className="min-h-screen bg-slate-100/70 text-slate-800 font-sans flex flex-col justify-between selection:bg-[#0c7a85] selection:text-white">
       <div>
         {/* Header Responsivo */}
         <header className="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
           <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <div className="flex items-center gap-3 font-bold text-lg md:text-xl text-[#0c7a85]">
+            <div 
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="flex items-center gap-3 font-bold text-lg md:text-xl text-[#0c7a85] cursor-pointer"
+            >
               <img 
                 src={logoUrl} 
                 alt="Logo Projeto Amor Azul" 
@@ -301,7 +325,7 @@ export default function App() {
                   </p>
                 </div>
                 <a
-                  href="https://wa.me/5581988888888?text=Ol%C3%A1!%20Gostaria%20de%20me%20tornar%20um%20volunt%C3%A1rio%20do%20Projeto%20Amor%20Azul!"
+                  href={whatsappVoluntarioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-green-600 hover:bg-green-700 text-white text-center text-xs font-bold px-4 py-2.5 md:py-3 rounded-xl transition shadow-sm"
@@ -319,7 +343,7 @@ export default function App() {
                   </p>
                 </div>
                 <a
-                  href="https://wa.me/5581988888888?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20doa%C3%A7%C3%A3o%20de%20itens%20para%20o%20Projeto%20Amor%20Azul!"
+                  href={whatsappDoacaoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-green-600 hover:bg-green-700 text-white text-center text-xs font-bold px-4 py-2.5 md:py-3 rounded-xl transition shadow-sm"
@@ -332,16 +356,24 @@ export default function App() {
                 <div>
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-sky-100/80 text-[#0c7a85] rounded-xl flex items-center justify-center text-xl md:text-2xl font-bold mb-3 md:mb-4">💸</div>
                   <h3 className="font-bold text-base md:text-lg mb-2 text-slate-900">Contribuição Financeira</h3>
-                  <p className="text-slate-600 text-xs md:text-sm text-justify mb-5 md:mb-6 leading-relaxed">
+                  <p className="text-slate-600 text-xs md:text-sm text-justify mb-3 leading-relaxed">
                     Ajude a custear os insumos e a logística das nossas campanhas através de doações via PIX.
                   </p>
+                  <p className="text-slate-600 text-[11px] md:text-xs mb-5 md:mb-6 leading-snug">
+                    {dadosContaFormatados}
+                  </p>
                 </div>
-                <a
-                  href="#doar"
-                  className="inline-block bg-[#0c7a85] hover:bg-[#095f68] text-white text-center text-xs font-bold px-4 py-2.5 md:py-3 rounded-xl transition shadow-sm"
+                <button
+                  type="button"
+                  onClick={handleCopyPix}
+                  className={`inline-block text-white text-center text-xs font-bold px-4 py-2.5 md:py-3 rounded-xl transition shadow-sm cursor-pointer ${
+                    copiedPix
+                      ? 'bg-green-600'
+                      : 'bg-[#0c7a85] hover:bg-[#095f68]'
+                  }`}
                 >
-                  Ver Chave PIX
-                </a>
+                  {copiedPix ? '✓ Chave PIX Copiada!' : 'Copiar Chave PIX'}
+                </button>
               </div>
 
             </div>
@@ -496,8 +528,11 @@ export default function App() {
             <div className="bg-white text-slate-900 inline-flex flex-col sm:flex-row items-center gap-3 md:gap-4 px-5 py-4 rounded-xl md:rounded-2xl shadow-lg max-w-full">
               <div className="text-center sm:text-left">
                 <span className="text-[11px] md:text-xs text-slate-500 block mb-0.5">Chave PIX (E-mail)</span>
-                <span className="font-mono font-bold text-xs md:text-base text-[#0c7a85] break-all select-all">
+                <span className="font-mono font-bold text-xs md:text-base text-[#0c7a85] break-all select-all block">
                   {pixKey}
+                </span>
+                <span className="text-[11px] md:text-xs text-slate-600 block mt-0.5">
+                  {dadosContaFormatados}
                 </span>
               </div>
               <button
@@ -514,6 +549,16 @@ export default function App() {
                   <>Copiar Chave PIX</>
                 )}
               </button>
+            </div>
+            <div className="mt-4">
+              <a
+                href={whatsappComprovanteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block bg-green-600 hover:bg-green-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-md"
+              >
+                Enviar Comprovante no WhatsApp
+              </a>
             </div>
           </section>
 
@@ -553,9 +598,9 @@ export default function App() {
               {modalData.titulo} - Edições Realizadas
             </h2>
 
-            {modalData.edicoes && modalData.edicoes.length > 0 ? (
+            {edicoesOrdenadas.length > 0 ? (
               <div className="space-y-6 md:space-y-8">
-                {modalData.edicoes.map((edicao, idx) => {
+                {edicoesOrdenadas.map((edicao, idx) => {
                   const edicaoImages = edicao.galeria ? edicao.galeria.map(f => urlFor(f).url()) : [];
                   return (
                     <div key={idx} className="border-l-4 border-[#0c7a85] pl-3 md:pl-4 py-1">
