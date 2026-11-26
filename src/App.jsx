@@ -168,7 +168,7 @@ export default function App() {
 
             <div className="hidden lg:flex">
               <a
-                href="#doar"
+                href="#doacao-itens"
                 className="bg-[#0c7a85] hover:bg-[#095f68] text-white px-5 py-2 rounded-xl font-semibold transition shadow-md hover:shadow-lg text-sm"
               >
                 Como doar?
@@ -194,7 +194,7 @@ export default function App() {
           {menuOpen && (
             <div className="lg:hidden bg-white border-b border-sky-100 px-4 pt-2 pb-4 space-y-3 flex flex-col text-sm">
               <a href="#missao" onClick={() => setMenuOpen(false)} className="text-slate-700 py-1 hover:text-[#0c7a85]">Quem Somos</a>
-              <a href="#ajudar" onClick={() => setMenuOpen(false)} className="text-slate-700 py-1 hover:text-[#0c7a85]">Quero ajudar!</a>
+              <a href="#ajudar" onClick={() => setMenuOpen(false)} className="text-slate-700 py-1 hover:text-[#0c7a85]">Quero ajudar</a>
               <a href="#campanhas" onClick={() => setMenuOpen(false)} className="text-slate-700 py-1 hover:text-[#0c7a85]">Nossas campanhas</a>
               <a href="#depoimentos" onClick={() => setMenuOpen(false)} className="text-slate-700 py-1 hover:text-[#0c7a85]">Depoimentos</a>
               <a 
@@ -207,7 +207,7 @@ export default function App() {
                 Nosso Instagram
               </a>
               <a
-                href="#doar"
+                href="#doacao-itens"
                 onClick={() => setMenuOpen(false)}
                 className="bg-[#0c7a85] text-white text-center py-2.5 rounded-xl font-semibold transition"
               >
@@ -240,7 +240,7 @@ export default function App() {
                 Quero Participar
               </a>
               <a
-                href="#doar"
+                href="#doacao-itens"
                 className="bg-sky-950/40 hover:bg-sky-950/60 text-white border border-white/30 font-bold px-5 py-2.5 md:px-6 md:py-3 rounded-xl transition text-xs md:text-sm"
               >
                 Fazer uma Doação
@@ -307,7 +307,7 @@ export default function App() {
                 className="text-xl md:text-4xl font-normal text-slate-900 mt-1 mb-2 md:mb-3"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                Quero <span className="italic text-[#0c7a85]">ajudar!</span>
+                Quero <span className="italic text-[#0c7a85]">ajudar</span>
               </h2>
               <p className="text-slate-600 text-xs md:text-base text-justify leading-relaxed">
                 Existem várias formas de colaborar com o Projeto Amor Azul e espalhar amor por onde passamos.
@@ -334,10 +334,10 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="bg-white p-5 md:p-8 rounded-xl md:rounded-2xl shadow-sm border border-slate-200/80 hover:border-[#0c7a85]/50 hover:shadow-md transition flex flex-col justify-between">
+              <div id="doacao-itens" className="bg-white p-5 md:p-8 rounded-xl md:rounded-2xl shadow-sm border border-slate-200/80 hover:border-[#0c7a85]/50 hover:shadow-md transition flex flex-col justify-between">
                 <div>
                   <div className="w-10 h-10 md:w-12 md:h-12 bg-sky-100/80 text-[#0c7a85] rounded-xl flex items-center justify-center text-xl md:text-2xl font-bold mb-3 md:mb-4">🎁</div>
-                  <h3 className="font-bold text-base md:text-lg mb-2 text-slate-900">Doação de Itens</h3>
+                  <h3 className="font-bold text-base md:text-lg mb-2 text-slate-900">Doação</h3>
                   <p className="text-slate-600 text-xs md:text-sm text-justify mb-5 md:mb-6 leading-relaxed">
                     Doação de chocolates na Páscoa, Doces no Dia das Crianças e Brinquedos no Natal.
                   </p>
@@ -643,47 +643,54 @@ export default function App() {
 
       {/* Lightbox */}
       {currentImageIndex !== null && galleryImages.length > 0 && (
-        <div 
-          className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-2 md:p-4"
+        <div
           onClick={() => setCurrentImageIndex(null)}
+          className="fixed inset-0 bg-black/90 backdrop-blur-sm z-[60] flex items-center justify-center p-4"
         >
-          <div 
-            className="relative max-w-5xl max-h-[90vh] w-full flex items-center justify-center"
-            onClick={(e) => e.stopPropagation()}
+          <button
+            type="button"
+            onClick={() => setCurrentImageIndex(null)}
+            className="absolute top-4 right-4 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-10 h-10 flex items-center justify-center text-lg font-bold transition cursor-pointer"
+            aria-label="Fechar foto"
           >
+            ✕
+          </button>
+
+          {currentImageIndex > 0 && (
             <button
-              onClick={() => setCurrentImageIndex(null)}
-              className="absolute -top-10 right-2 text-white bg-white/20 hover:bg-white/40 rounded-full w-9 h-9 flex items-center justify-center font-bold text-lg transition z-10"
+              type="button"
+              onClick={prevImage}
+              className="absolute left-3 md:left-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-11 h-11 flex items-center justify-center text-2xl font-bold transition cursor-pointer"
+              aria-label="Foto anterior"
             >
-              ✕
+              ‹
             </button>
+          )}
 
-            {galleryImages.length > 1 && currentImageIndex > 0 && (
-              <button
-                onClick={prevImage}
-                className="absolute left-2 md:left-4 text-white bg-black/50 hover:bg-black/80 rounded-full w-10 h-10 flex items-center justify-center font-bold text-2xl transition z-10"
-                title="Foto Anterior"
-              >
-                ‹
-              </button>
-            )}
-
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-4xl max-h-[85vh] flex flex-col items-center"
+          >
             <img
               src={galleryImages[currentImageIndex]}
-              alt="Visualização em Tela Cheia"
-              className="max-w-full max-h-[80vh] md:max-h-[85vh] object-contain rounded-xl shadow-2xl select-none"
+              alt={`Imagem ampliada ${currentImageIndex + 1} de ${galleryImages.length}`}
+              className="max-h-[78vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
             />
-
-            {galleryImages.length > 1 && currentImageIndex < galleryImages.length - 1 && (
-              <button
-                onClick={nextImage}
-                className="absolute right-2 md:right-4 text-white bg-black/50 hover:bg-black/80 rounded-full w-10 h-10 flex items-center justify-center font-bold text-2xl transition z-10"
-                title="Próxima Foto"
-              >
-                ›
-              </button>
-            )}
+            <span className="text-white/80 text-xs mt-3 font-medium">
+              {currentImageIndex + 1} / {galleryImages.length}
+            </span>
           </div>
+
+          {currentImageIndex < galleryImages.length - 1 && (
+            <button
+              type="button"
+              onClick={nextImage}
+              className="absolute right-3 md:right-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-11 h-11 flex items-center justify-center text-2xl font-bold transition cursor-pointer"
+              aria-label="Próxima foto"
+            >
+              ›
+            </button>
+          )}
         </div>
       )}
     </div>
