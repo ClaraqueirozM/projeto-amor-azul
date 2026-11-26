@@ -656,11 +656,16 @@ export default function App() {
             ✕
           </button>
 
-          {currentImageIndex > 0 && (
+          {galleryImages.length > 1 && (
             <button
               type="button"
               onClick={prevImage}
-              className="absolute left-3 md:left-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-11 h-11 flex items-center justify-center text-2xl font-bold transition cursor-pointer"
+              disabled={currentImageIndex === 0}
+              className={`absolute left-3 md:left-6 rounded-full w-11 h-11 flex items-center justify-center text-2xl font-bold transition ${
+                currentImageIndex === 0
+                  ? 'text-white/25 bg-white/5 cursor-not-allowed'
+                  : 'text-white/80 hover:text-white bg-white/10 hover:bg-white/20 cursor-pointer'
+              }`}
               aria-label="Foto anterior"
             >
               ‹
@@ -681,11 +686,16 @@ export default function App() {
             </span>
           </div>
 
-          {currentImageIndex < galleryImages.length - 1 && (
+          {galleryImages.length > 1 && (
             <button
               type="button"
               onClick={nextImage}
-              className="absolute right-3 md:right-6 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full w-11 h-11 flex items-center justify-center text-2xl font-bold transition cursor-pointer"
+              disabled={currentImageIndex === galleryImages.length - 1}
+              className={`absolute right-3 md:right-6 rounded-full w-11 h-11 flex items-center justify-center text-2xl font-bold transition ${
+                currentImageIndex === galleryImages.length - 1
+                  ? 'text-white/25 bg-white/5 cursor-not-allowed'
+                  : 'text-white/80 hover:text-white bg-white/10 hover:bg-white/20 cursor-pointer'
+              }`}
               aria-label="Próxima foto"
             >
               ›
